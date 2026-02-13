@@ -1,0 +1,31 @@
+* Wideband RC Voltage Divider
+.options savecurrents
+
+* Main Circuit
+R1 in out 2700
+R2 out 0 1500
+C1 in out 12.00p
+C2 out 0 6.667p
+
+* Variations
+R1a in outa 2970
+R2a outa 0 1650
+C1a in outa 13.2p
+C2a outa 0 7.3337
+
+R1b in outb 2430
+R2b outb 0 1350
+C1b in outb 10.8p
+C2b outb 0 6.0003
+
+V1 in 0 pulse(-0.1 0.1 0 0.1u 0.1u 5u 10u) dc 1 ac 1
+
+.control
+  ac dec 10 1 1G
+  wrdata output_ac.dat v(out) v(outa) v(outb)
+
+  tran 0.01u 30u
+  wrdata output_tran.dat v(out) v(outa) v(outb)
+  quit
+.endc
+.end
